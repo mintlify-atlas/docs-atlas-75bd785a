@@ -1,0 +1,88 @@
+{
+  "projectType": "general",
+  "projectName": "Analizador de Llamadas Pro (Coyprot)",
+  "projectDescription": "Herramienta de escritorio en Python para el análisis forense de registros de detalles de llamadas (CDR), geolocalización multinivel y generación de informes HTML interactivos.",
+  "theme": "willow",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentación",
+        "groups": [
+          {
+            "group": "Inicio",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Instalación",
+            "pages": ["installation/requirements", "installation/setup"]
+          },
+          {
+            "group": "Guía de Uso",
+            "pages": [
+              "guides/loading-data",
+              "guides/column-mapping",
+              "guides/phone-normalization",
+              "guides/geolocation",
+              "guides/attachments",
+              "guides/generating-report"
+            ]
+          },
+          {
+            "group": "Características",
+            "pages": [
+              "features/interactive-dashboard",
+              "features/maps",
+              "features/graphics",
+              "features/ftp-export"
+            ]
+          },
+          {
+            "group": "Referencia Técnica",
+            "pages": [
+              "reference/project-structure",
+              "reference/modules",
+              "reference/data-model",
+              "reference/configuration"
+            ]
+          },
+          {
+            "group": "Soporte",
+            "pages": ["troubleshooting", "faq"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Carga y procesamiento de sábanas de llamadas en Excel/CSV con mapeo inteligente de columnas",
+    "Normalización automática de números telefónicos colombianos",
+    "Geocodificación multinivel: GPS nativo, base de datos de celdas, e inferencia por municipio",
+    "Dashboard interactivo con gráficos de tendencias horarias, Top 10 de contactos y ubicaciones",
+    "Generación de 3 tipos de mapas interactivos: clusters, rutas cronológicas y mapa de calor (Folium/Plotly)",
+    "Gestión y visualización de documentos PDF adjuntos categorizados",
+    "Generación de informe HTML portable con todos los recursos integrados",
+    "Exportación FTP automática con generación de enlace web compartible",
+    "Separación de datos de llamadas vs tráfico de datos de internet para análisis diferenciado",
+    "Interfaz gráfica Tkinter con semáforo de estado y registro de actividad en tiempo real"
+  ],
+  "publicApiSurface": [
+    "cargar_excel_crudo(file_path) -> (DataFrame, error)",
+    "procesar_dataframe_con_mapeo(df, mapping) -> DataFrame",
+    "generar_informe_html(df, nombre_informe, incluir_membrete, logo_path, lista_adjuntos, nombres_asignados, datos_generales) -> str",
+    "generar_datos_llamadas_json(df, output_path, nombres_asignados)",
+    "generar_mapa_agrupado(df, output_path, nombres_asignados)",
+    "generar_mapa_rutas(df, output_path, nombres_asignados)",
+    "generar_mapa_calor(df, output_path)",
+    "generar_grafico_top_llamadas(df, columna, tipo, output_path, nombres_asignados)",
+    "generar_grafico_horario_llamadas(df, output_path)",
+    "generar_grafico_top_ubicacion(df, col_numero, col_celda, titulo, output_path, nombres_asignados)",
+    "inferir_municipio_y_coords(nombre_celda) -> (municipio, lat, lon)",
+    "obtener_ubicacion_completa(lat, lon) -> (departamento, municipio)",
+    "normalizar_numero_colombia(numero) -> str",
+    "CellGeocoder(db_path).buscar_coordenadas(df, col_nombre_celda) -> DataFrame",
+    "subir_archivo_ftp(host, user, password, base_dir, nombre) -> bool"
+  ]
+}
